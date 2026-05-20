@@ -1,6 +1,6 @@
 <div align="center">
 
-# CBI Cloud Backpack
+# CBI 云背包
 
 ![Unturned](https://img.shields.io/badge/Game-Unturned-FF6B00?style=for-the-badge&logo=steam&logoColor=white)
 ![Rocket](https://img.shields.io/badge/Framework-RocketMod-FF4747?style=for-the-badge)
@@ -8,52 +8,52 @@
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![Release](https://img.shields.io/github/v/release/ouxiaaocha/Unturned-CBI-Plugin?style=for-the-badge&color=blue)
 
-**Virtual cloud storage system for Unturned servers with multi-vault support.**
+**Unturned 服务器虚拟云存储插件，支持多仓库、权限组与自动保存。**
 
-A RocketMod plugin that provides players with expandable virtual backpacks (cloud vaults)  
-backed by persistent JSON storage, auto-save with debounce, and granular permission control.
+基于 RocketMod 框架，为玩家提供可扩展的虚拟背包（云仓库），  
+采用 JSON 持久化存储，防抖自动保存，精细权限控制。
 
 </div>
 
 ---
 
-## Features
+## 功能特性
 
-- **Cloud Vaults** — Virtual storage independent of in-game containers, accessible anywhere via command
-- **Multi-Vault System** — Players can own multiple numbered vaults (e.g. `/cbi 1`, `/cbi 2`)
-- **Permission Groups** — Configure different vault sizes and limits per permission group
-- **MOD Item Support** — Fully compatible with modded items, state preserved via Base64
-- **Auto-Save** — Debounced automatic saving on inventory changes, no data loss on crash
-- **Atomic Writes** — Temp file + replace pattern prevents corruption from interrupted saves
-- **Chat Avatar** — Optional custom avatar URL for server messages
-- **i18n Ready** — All player-facing messages are configurable
+- **云仓库** — 独立于游戏内容器的虚拟存储，随时随地通过命令访问
+- **多仓库系统** — 玩家可拥有多个编号仓库（如 `/cbi 1`、`/cbi 2`）
+- **权限组** — 为不同权限组配置不同的仓库尺寸和数量上限
+- **MOD 物品支持** — 完美兼容模组物品，物品状态通过 Base64 完整保存
+- **自动保存** — 物品变动时触发防抖保存，崩溃不丢档
+- **原子写入** — 采用临时文件 + 替换模式，防止保存中断导致数据损坏
+- **聊天头像** — 支持自定义聊天消息头像 URL
+- **消息可配置** — 所有玩家可见的提示文本均可自定义
 
-## Installation
+## 安装方法
 
-1. Download the latest release from [Releases](https://github.com/ouxiaaocha/Unturned-CBI-Plugin/releases)
-2. Place `基佬云背包2.0.dll` into `Servers/<server>/Rocket/Plugins/`
-3. Restart the server — configuration files will be generated automatically
+1. 从 [Releases](https://github.com/ouxiaaocha/Unturned-CBI-Plugin/releases) 下载最新版本
+2. 将 `基佬云背包2.0.dll` 放入 `Servers/<服务器名>/Rocket/Plugins/` 目录
+3. 重启服务器，配置文件将自动生成
 
-## Commands
+## 命令
 
-| Command | Description |
-|---------|-------------|
-| `/cbi` | Open vault #1 (default) |
-| `/cbi <n>` | Open vault #n |
+| 命令 | 说明 |
+|------|------|
+| `/cbi` | 打开1号仓库（默认） |
+| `/cbi <编号>` | 打开指定编号仓库 |
 
-## Permissions
+## 权限
 
-| Permission | Description |
-|------------|-------------|
-| `cbi.use` | Allows using the `/cbi` command |
-| `cbi.vault.default` | Access to default vault group |
-| `cbi.vault.vip` | Access to VIP vault group |
+| 权限 | 说明 |
+|------|------|
+| `cbi.use` | 允许使用 `/cbi` 命令 |
+| `cbi.vault.default` | 默认仓库组权限 |
+| `cbi.vault.vip` | VIP 仓库组权限 |
 
-Players automatically use the **highest-tier group** they have permission for.
+玩家自动使用其拥有的**最高级别**权限组配置。
 
-## Configuration
+## 配置说明
 
-> Configuration file: `CBIPlugin.configuration.xml`
+> 配置文件：`CBIPlugin.configuration.xml`
 
 ```xml
 <Vaults>
@@ -76,43 +76,43 @@ Players automatically use the **highest-tier group** they have permission for.
 </Vaults>
 ```
 
-### Message Placeholders
+### 消息占位符
 
-| Placeholder | Description |
-|-------------|-------------|
-| `{VAULT}` | Vault display name |
-| `{INDEX}` | Current vault number |
-| `{MAX}` | Max vault count for player |
-| `{W}` / `{H}` | Vault grid dimensions |
-| `{USED}` | Items stored |
-| `{CAPACITY}` | Total slots |
-| `{SKIPPED}` | Items skipped on load |
+| 占位符 | 说明 |
+|--------|------|
+| `{VAULT}` | 仓库显示名称 |
+| `{INDEX}` | 当前仓库编号 |
+| `{MAX}` | 玩家最大仓库数量 |
+| `{W}` / `{H}` | 仓库网格尺寸 |
+| `{USED}` | 已存储物品数 |
+| `{CAPACITY}` | 总容量格数 |
+| `{SKIPPED}` | 加载时跳过的物品数 |
 
-## Building
+## 构建
 
 ```bash
-# Clone
+# 克隆
 git clone https://github.com/ouxiaaocha/Unturned-CBI-Plugin.git
 cd Unturned-CBI-Plugin
 
-# Build
+# 构建
 dotnet build -c Release
 
-# Output
+# 输出路径
 # bin/Release/net48/基佬云背包2.0.dll
 ```
 
-**Requirements:** .NET Framework 4.8 SDK
+**环境要求：** .NET Framework 4.8 SDK
 
-## Data Storage
+## 数据存储
 
-Player vault data is stored as JSON in the `Vaults/` directory (alongside the plugin config).  
-Each player gets one file (`<steamid>.json`) containing all their vaults keyed by `<group>_<index>`.
+玩家仓库数据以 JSON 格式存储在 `Vaults/` 目录（与插件配置同级）。  
+每个玩家一个文件（`<steamid>.json`），内部按 `<权限组>_<编号>` 为 key 存储各仓库数据。
 
 ---
 
 <div align="center">
 
-**Made with care for the Unturned community.**
+**专为 Unturned 社区精心打造。**
 
 </div>
