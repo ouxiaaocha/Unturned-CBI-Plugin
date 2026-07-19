@@ -28,11 +28,26 @@
 - **聊天头像** — 支持自定义聊天消息头像 URL
 - **消息可配置** — 所有玩家可见的提示文本均可自定义
 
+## 运行环境
+
+| 项目 | 要求 |
+| --- | --- |
+| 游戏服务端 | Unturned Dedicated Server |
+| 插件框架 | RocketMod / Rocket.Unturned |
+| 目标框架 | .NET Framework 4.8 |
+| 持久化方式 | 服务器本地 JSON 文件 |
+
 ## 安装方法
 
 1. 从 [Releases](https://github.com/ouxiaaocha/Unturned-CBI-Plugin/releases) 下载最新版本
 2. 将 `基佬云背包2.0.dll` 放入 `Servers/<服务器名>/Rocket/Plugins/` 目录
 3. 重启服务器，配置文件将自动生成
+
+插件 DLL 的默认目标位置为：
+
+```text
+Servers/<服务器名>/Rocket/Plugins/基佬云背包2.0.dll
+```
 
 ## 命令
 
@@ -108,6 +123,10 @@ dotnet build -c Release
 
 玩家仓库数据以 JSON 格式存储在 `Vaults/` 目录（与插件配置同级）。  
 每个玩家一个文件（`<steamid>.json`），内部按 `<权限组>_<编号>` 为 key 存储各仓库数据。
+
+重装插件、迁移服务器或调整存储目录前，应先停止服务器并备份整个 `Vaults/` 目录。插件保存时使用临时文件替换原文件，但在运行期间手动覆盖玩家 JSON 仍可能被后续自动保存覆盖。
+
+> 许可证状态：README 当前标注 MIT，但仓库尚未包含 LICENSE 文件；在许可证得到仓库所有者确认前，不据此新增授权文件。
 
 ---
 
